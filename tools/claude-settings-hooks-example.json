@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/manager_tools.py scan-meetings meetings"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash scripts/permission_notify_hook.sh \"Claude Code\" \"Waiting for you\""
+          }
+        ]
+      }
+    ]
+  }
+}

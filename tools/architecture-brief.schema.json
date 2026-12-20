@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Architecture Brief",
+  "description": "Mode A intake. Ask only for what changes the decision; list the rest as assumptions.",
+  "type": "object",
+  "required": [
+    "project",
+    "stage",
+    "team",
+    "non_negotiable"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "What is being built and for whom"
+    },
+    "stage": {
+      "enum": [
+        "unproven-idea",
+        "growing",
+        "established"
+      ]
+    },
+    "team": {
+      "type": "object",
+      "required": [
+        "people",
+        "teams"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "people": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "teams": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "platform_in_place": {
+          "type": "boolean",
+          "description": "CI, container runtime, tracing and on-call exist"
+        }
+      }
+    },
+    "non_negotiable": {
+      "enum": [
+        "latency",
+        "uptime",
+        "consistency",
+        "cost",
+        "ship-date"
+      ]
+    },
+    "load": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "measured": {
+          "type": "boolean"
+        },
+        "daily_active_users": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reads_per_user_per_day": {
+          "type": "number",
+          "minimum": 0
+        },
+        "writes_per_user_per_day": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "sensitive_data": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Payments, personal data, credentials, health data"
+    },
+    "existing_system": {
+      "type": "string",
+      "description": "Repository or system being changed, if any"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overridden_defaults": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Toolkit defaults the user rejected, with the reason"
+    }
+  }
+}

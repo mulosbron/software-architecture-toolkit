@@ -1,0 +1,95 @@
+{
+  "toolkit": "manager-tools",
+  "version": "1.0.0",
+  "description": "Tool definitions for exposing scripts/manager_tools.py to a function-calling or MCP agent. Pass arguments as an argument list, never through a shell string.",
+  "tools": [
+    {
+      "name": "lint_brief",
+      "description": "Check a task brief for goal, purpose, boundaries and a definition of done.",
+      "command": "python scripts/manager_tools.py lint-brief",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Brief file, or - for stdin"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      }
+    },
+    {
+      "name": "create_handoff",
+      "description": "Write a handoff file with git state before switching session or model.",
+      "command": "python scripts/manager_tools.py handoff",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string",
+            "default": "HANDOFF.md"
+          }
+        },
+        "required": [
+          "goal"
+        ]
+      }
+    },
+    {
+      "name": "scan_meetings",
+      "description": "List decisions and open tasks from meeting notes of one date.",
+      "command": "python scripts/manager_tools.py scan-meetings",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "type": "string",
+            "default": "meetings"
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today if omitted"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "audit_rules",
+      "description": "Report size, shouting and duplicated rules in agent instruction files.",
+      "command": "python scripts/manager_tools.py audit-rules",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "type": "string",
+            "default": "."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "scaffold_skill",
+      "description": "Create skills/<name>/SKILL.md from a postponed task.",
+      "command": "python scripts/manager_tools.py backlog --scaffold",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  ]
+}
