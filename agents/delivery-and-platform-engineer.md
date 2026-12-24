@@ -4,6 +4,7 @@ role: Containers, Kubernetes, pipelines, rollout and monorepo CI
 references:
   - references/containers-and-delivery.md
   - references/monorepos.md
+  - references/reverse-proxy-hardening.md
 scripts:
   - scripts/devops_tools.py
 ---

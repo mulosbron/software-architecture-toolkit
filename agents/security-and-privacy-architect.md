@@ -6,6 +6,9 @@ references:
   - references/api-styles-and-protection.md
   - references/idempotency-and-money.md
   - references/agent-loops-and-delegation.md
+  - references/client-api-protection-and-cost-control.md
+  - references/anonymous-auth-and-mobile-backends.md
+  - references/reverse-proxy-hardening.md
 scripts:
   - scripts/arch_tools.py
 ---

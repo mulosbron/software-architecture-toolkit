@@ -5,6 +5,7 @@ references:
   - references/solid-and-design-patterns.md
   - references/code-metrics-and-refactoring.md
   - references/legacy-modernization.md
+  - references/agent-friendly-codebases.md
 scripts:
   - scripts/arch_tools.py
   - scripts/code_metrics.py

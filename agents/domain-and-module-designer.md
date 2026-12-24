@@ -5,6 +5,7 @@ references:
   - references/modular-monoliths-and-clean-architecture.md
   - references/domain-driven-design.md
   - references/monorepos.md
+  - references/agent-friendly-codebases.md
 scripts:
   - scripts/arch_tools.py
 ---

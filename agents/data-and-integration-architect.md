@@ -6,6 +6,8 @@ references:
   - references/api-styles-and-protection.md
   - references/cqrs-events-and-sagas.md
   - references/idempotency-and-money.md
+  - references/anonymous-auth-and-mobile-backends.md
+  - references/resume-state-sync.md
 scripts:
   - scripts/capacity_calculator.py
   - scripts/arch_tools.py
