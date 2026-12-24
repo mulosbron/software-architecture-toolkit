@@ -1,65 +1,73 @@
 # Software Architecture Toolkit
 
-A **ten-agent toolkit** for software architecture: choosing a style, drawing module boundaries, data and API decisions, security and privacy, code structure, delivery, decision records, and the design of AI agents and agent-run workflows.
+Helps you make architecture decisions and check the ones already made: style, module boundaries, data, APIs, security, delivery and AI agent systems.
 
-It works in two modes. **Mode A** designs something new from a short brief and confirms the style before the rest follows. **Mode B** audits an existing system: local scripts collect evidence, specialists review in parallel and return JSON findings, and a synthesizer turns them into one ranked report.
+It takes positions instead of listing options. The defaults are a modular monolith, PostgreSQL and no message broker. You can overrule any of them, and your reason is recorded.
 
-The guides take positions instead of explaining concepts a model already knows: a default (PostgreSQL, modular monolith, no broker), the boundaries around it, and a definition of done. You can overrule any default; the agent proceeds and records your reason in an ADR.
+## Try asking
 
-## Repository structure
+- "New project: B2B invoicing SaaS, two developers, a demo in six weeks. Set up the architecture."
+- "Audit `src/` for architectural problems and rank them."
+- "We want to move notifications out of the monolith. Evaluate it and, if it makes sense, plan it."
+- "I know the default is PostgreSQL. Use MongoDB; the schema is per tenant and never joined."
+- "Can an agent take over our weekly status report? Score it and draft a blueprint."
 
-```text
-software-architecture-toolkit/
-├── SKILL.md
-├── README.md
-├── agents/       Ten specialist Markdown prompts
-├── references/   23 flat guides
-├── scripts/      Flat Python and shell utilities, with tests
-└── tools/        Flat schemas, templates and example configs
+## Install
+
+```bash
+git clone https://github.com/mulosbron/software-architecture-toolkit ~/.claude/skills/software-architecture-toolkit
 ```
 
-There are no nested subdirectories under `agents/`, `references/`, `scripts/` or `tools/`.
+This is the Claude Code skills folder. For another agent that reads `SKILL.md`, clone into its skills folder instead. Then describe your task in plain language: [SKILL.md](SKILL.md) picks the mode and the agents.
 
-## Agent map
+## Modes
 
-| Agent | Focus |
+| Mode | Use it when | You get |
+|---|---|---|
+| **A: Design** | You are starting a system or a large change | A confirmed style first, then modules, data, APIs, security and delivery |
+| **B: Audit** | You have a system to review | Evidence from scripts, parallel reviews and one ranked report |
+
+## Agents
+
+| Agent | Use it for |
 |---|---|
-| `agents/architecture-strategist.md` | Style, tradeoffs, the microservices gate |
-| `agents/domain-and-module-designer.md` | Modules, DDD, clean architecture, monorepo layout |
-| `agents/data-and-integration-architect.md` | Storage, APIs, messaging, CQRS, idempotency, capacity |
-| `agents/security-and-privacy-architect.md` | STRIDE, trust boundaries, personal data |
-| `agents/code-structure-auditor.md` | SOLID, patterns, metrics, refactoring, modernization |
-| `agents/delivery-and-platform-engineer.md` | Containers, Kubernetes, CI/CD, rollback |
-| `agents/architecture-documentarian.md` | ADRs and C4 diagrams |
-| `agents/agent-systems-architect.md` | Agent harness, memory, loops, delegation, evals |
-| `agents/ai-workflow-designer.md` | AI factories, context systems, briefs, handoffs, connectors |
-| `agents/architecture-report-synthesizer.md` | One verified, ranked report |
+| [architecture-strategist](agents/architecture-strategist.md) | Style, tradeoffs and whether microservices are justified |
+| [domain-and-module-designer](agents/domain-and-module-designer.md) | Modules, domain-driven design, clean architecture and monorepos |
+| [data-and-integration-architect](agents/data-and-integration-architect.md) | Storage, APIs, messaging, idempotency and capacity |
+| [security-and-privacy-architect](agents/security-and-privacy-architect.md) | Threat models, trust boundaries and personal data |
+| [code-structure-auditor](agents/code-structure-auditor.md) | Code structure, patterns, metrics, refactoring and modernization |
+| [delivery-and-platform-engineer](agents/delivery-and-platform-engineer.md) | Containers, Kubernetes, CI/CD and rollback |
+| [architecture-documentarian](agents/architecture-documentarian.md) | Decision records and C4 diagrams |
+| [agent-systems-architect](agents/agent-systems-architect.md) | Agent harness, memory, loops, delegation and evaluation |
+| [ai-workflow-designer](agents/ai-workflow-designer.md) | AI workflows, context systems, briefs, handoffs and connectors |
+| [architecture-report-synthesizer](agents/architecture-report-synthesizer.md) | Merging audit findings into one report |
 
-Start at [`SKILL.md`](SKILL.md) for routing, both modes, the table of defaults and shared constraints. Each agent's front matter lists its references, scripts and tools.
+## What's inside
 
-## Example prompts
-
-> New project: B2B invoicing SaaS, two developers, a demo in six weeks. Set up the architecture.
-
-> Audit `src/` for architectural problems and rank them.
-
-> We want to move notifications out of the monolith. Evaluate it and, if it makes sense, plan it.
-
-> I know the default is PostgreSQL. Use MongoDB; the schema is per tenant and never joined.
-
-> Can an agent take over our weekly status report? Score it and draft a blueprint.
+| Folder | Contents |
+|---|---|
+| `agents/` | Ten specialist prompts |
+| `references/` | Guides with a default, its boundaries and a definition of done |
+| `scripts/` | Decision records, metrics, scaffolds, agent memory and evaluation |
+| `tools/` | Brief and finding schemas, document templates and example configurations |
 
 ## References
 
-| Area | Guides |
+| Topic | Guides |
 |---|---|
-| Foundations | `architecture-workflow-and-boundaries.md`, `architecture-styles-and-tradeoffs.md`, `adrs-and-c4.md` |
-| Structure | `modular-monoliths-and-clean-architecture.md`, `domain-driven-design.md`, `monorepos.md` |
-| Data and integration | `data-storage-and-messaging.md`, `api-styles-and-protection.md`, `cqrs-events-and-sagas.md`, `idempotency-and-money.md` |
-| Risk and delivery | `threats-and-privacy.md`, `containers-and-delivery.md` |
-| Code health | `solid-and-design-patterns.md`, `code-metrics-and-refactoring.md`, `legacy-modernization.md` |
-| Agent systems | `agent-harness-design.md`, `agent-memory.md`, `agent-loops-and-delegation.md`, `agent-evaluation.md` |
-| AI workflows | `ai-factories.md`, `context-systems.md`, `manager-workflows.md`, `connectors-and-repo-launch.md` |
+| Foundations | [architecture-workflow-and-boundaries](references/architecture-workflow-and-boundaries.md), [architecture-styles-and-tradeoffs](references/architecture-styles-and-tradeoffs.md), [adrs-and-c4](references/adrs-and-c4.md) |
+| Structure | [modular-monoliths-and-clean-architecture](references/modular-monoliths-and-clean-architecture.md), [domain-driven-design](references/domain-driven-design.md), [monorepos](references/monorepos.md) |
+| Data and integration | [data-storage-and-messaging](references/data-storage-and-messaging.md), [api-styles-and-protection](references/api-styles-and-protection.md), [cqrs-events-and-sagas](references/cqrs-events-and-sagas.md), [idempotency-and-money](references/idempotency-and-money.md) |
+| Risk and delivery | [threats-and-privacy](references/threats-and-privacy.md), [containers-and-delivery](references/containers-and-delivery.md) |
+| Code health | [solid-and-design-patterns](references/solid-and-design-patterns.md), [code-metrics-and-refactoring](references/code-metrics-and-refactoring.md), [legacy-modernization](references/legacy-modernization.md) |
+| Agent systems | [agent-harness-design](references/agent-harness-design.md), [agent-memory](references/agent-memory.md), [agent-loops-and-delegation](references/agent-loops-and-delegation.md), [agent-evaluation](references/agent-evaluation.md) |
+| AI workflows | [ai-factories](references/ai-factories.md), [context-systems](references/context-systems.md), [manager-workflows](references/manager-workflows.md), [connectors-and-repo-launch](references/connectors-and-repo-launch.md) |
+
+## Templates and data
+
+- **Schemas:** `architecture-brief.schema.json` (Mode A), `architecture-finding.schema.json` (Mode B), `agent-tool-schemas.json` and `manager-tool-schemas.json` (function-calling definitions).
+- **Templates:** `brief-template.md`, `handoff-template.md`, `meeting-note-template.md`, `backlog-template.md`, `soul-template.md`, `memory-template.md`.
+- **Examples:** `factory-blueprint-example.md`, `claude-desktop-config-example.json`, `claude-settings-hooks-example.json`.
 
 ## Scripts
 
@@ -89,19 +97,13 @@ Run them from the root of your project, for example `python <toolkit>/scripts/ar
 
 `check-*`, `lint-brief`, `audit-rules` and the `--max-*` thresholds exit 1 when they find something, so they work in CI. Scaffolds do not overwrite without `--force`.
 
-## Tools
-
-- **Schemas:** `architecture-brief.schema.json` (Mode A), `architecture-finding.schema.json` (Mode B), `agent-tool-schemas.json` and `manager-tool-schemas.json` (function-calling definitions).
-- **Templates:** `brief-template.md`, `handoff-template.md`, `meeting-note-template.md`, `backlog-template.md`, `soul-template.md`, `memory-template.md`.
-- **Examples:** `factory-blueprint-example.md`, `claude-desktop-config-example.json`, `claude-settings-hooks-example.json`.
-
 ## Requirements
 
 - Python 3.9 or later, standard library only.
 - Bash for the three shell scripts (Git Bash works on Windows).
 - Optional: Claude Code for delegation and repository launch, PlantUML for diagrams, Docker and kubectl for the delivery scaffolds, an Anthropic API key for `skill_api_runner.py`.
 
-## Limitations
+## Limits
 
 - Static checks are leads, not verdicts. Boundary checks read import lines, and code metrics count complexity per file.
 - Scaffolds contain placeholders, example limits and base image versions that need review.
@@ -109,7 +111,13 @@ Run them from the root of your project, for example `python <toolkit>/scripts/ar
 - `skill_api_runner.py` and headless Claude Code runs send content to Anthropic and are billed.
 - Product menus, model names and API parameters change. Check current documentation.
 
-## Credits and sources
+## Related toolkits
+
+- [database-engineering-toolkit](https://github.com/mulosbron/database-engineering-toolkit): schemas, queries and migrations
+- [quality-engineering-toolkit](https://github.com/mulosbron/quality-engineering-toolkit): test strategy, code review and quality audits
+- [design-engineering-toolkit](https://github.com/mulosbron/design-engineering-toolkit): UI, UX, design systems and motion
+
+## Credits
 
 This toolkit condenses an earlier collection of 26 architecture and agent skills. The guides are rewritten summaries.
 
